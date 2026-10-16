@@ -1,1197 +1,391 @@
+
 <!doctype html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>STV Mitgliederbeitrags-Simulator 2027</title>
-
 <style>
 :root{
---stv-bordeaux:#6f1232;
---stv-bordeaux-dark:#4b0c23;
---stv-red:#e33a44;
---stv-coral:#f05252;
---stv-rose:#f7e9ed;
---stv-white:#ffffff;
---stv-black:#171717;
---stv-text:#292929;
---stv-muted:#66666b;
---stv-line:#ddd7da;
---stv-bg:#f4f1f2;
---stv-input:#fff3bf;
---positive:#168253;
---negative:#c62828;
+  --stv-bordeaux:#6f1232;
+  --stv-bordeaux-dark:#4b0c23;
+  --stv-red:#e33a44;
+  --stv-rose:#f7e9ed;
+  --stv-white:#ffffff;
+  --stv-black:#171717;
+  --stv-text:#292929;
+  --stv-muted:#66666b;
+  --stv-line:#ddd7da;
+  --stv-bg:#f4f1f2;
+  --stv-input:#fff3bf;
+  --positive:#168253;
+  --negative:#c62828;
 }
-
-*{
-box-sizing:border-box;
-}
-
-html,body{
-max-width:100%;
-overflow-x:hidden;
-}
-
-body,
-input,
-button,
-table,
-th,
-td,
-label{
-font-family:Arial,Helvetica,sans-serif;
-}
-
-body{
-background:var(--stv-bg);
-color:var(--stv-text);
-margin:0;
-font-size:15px;
-}
-
-.wrap{
-max-width:1180px;
-margin:0 auto;
-padding:0 28px 36px;
-}
-
+*{box-sizing:border-box}
+html,body{max-width:100%;overflow-x:hidden}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--stv-bg);color:var(--stv-text);margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px 32px}
 .brandbar{
-position:relative;
-margin:0 -28px 30px;
-padding:28px 28px 26px;
-color:var(--stv-white);
-background:
-linear-gradient(
-118deg,
-var(--stv-bordeaux-dark) 0%,
-var(--stv-bordeaux) 58%,
-#8d1839 58%,
-#8d1839 68%,
-var(--stv-red) 68%,
-var(--stv-red) 73%,
-#861535 73%,
-#861535 100%
-);
-overflow:hidden;
+  position:relative;margin:0 -28px 28px;padding:26px 28px 24px;
+  color:white;
+  background:linear-gradient(118deg,#4b0c23 0%,#6f1232 58%,#8d1839 58%,#8d1839 68%,#e33a44 68%,#e33a44 73%,#861535 73%,#861535 100%);
+  overflow:hidden;
 }
-
 .brandbar:after{
-content:"";
-position:absolute;
-right:8%;
-top:-55px;
-width:130px;
-height:210px;
-transform:rotate(18deg);
-background:rgba(255,255,255,.06);
+  content:"";position:absolute;right:8%;top:-55px;width:130px;height:210px;
+  transform:rotate(18deg);background:rgba(255,255,255,.06);
 }
-
-.brandmark{
-font-size:14px;
-font-weight:700;
-letter-spacing:.08em;
-text-transform:uppercase;
-margin-bottom:16px;
+.brandmark{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px}
+h1{margin:0 0 6px;font-size:31px;line-height:1.1;color:white}
+.sub{color:rgba(255,255,255,.86);font-size:15px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.card,.metric{
+  min-width:0;background:white;border:1px solid var(--stv-line);
+  border-radius:12px;padding:20px;box-shadow:0 3px 12px rgba(65,20,37,.05);
 }
-
-h1{
-margin:0 0 7px;
-font-size:32px;
-line-height:1.1;
-font-weight:700;
-color:var(--stv-white);
-}
-
-.sub{
-color:rgba(255,255,255,.88);
-font-size:16px;
-}
-
-.grid{
-display:grid;
-grid-template-columns:minmax(0,1fr) minmax(0,1fr);
-gap:20px;
-}
-
-.card,
-.metric{
-min-width:0;
-background:var(--stv-white);
-border:1px solid var(--stv-line);
-border-radius:12px;
-padding:22px;
-box-shadow:0 3px 12px rgba(65,20,37,.05);
-}
-
-.card h2{
-margin:0 0 22px;
-color:var(--stv-bordeaux);
-font-size:20px;
-font-weight:700;
-}
-
+.card h2{margin:0 0 18px;color:var(--stv-bordeaux);font-size:19px}
 .row{
-display:grid;
-grid-template-columns:minmax(0,1fr) minmax(150px,185px);
-gap:18px;
-align-items:center;
-margin:15px 0;
-min-width:0;
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(120px,165px);
+  gap:14px;align-items:center;margin:11px 0;min-width:0;
 }
-
-.row label{
-min-width:0;
-font-family:Arial,Helvetica,sans-serif;
-font-size:15px;
-font-weight:700;
-line-height:1.35;
+.row label{min-width:0;font-size:14px;font-weight:600}
+input{max-width:100%}
+input[type=number]{
+  display:block;width:100%;min-width:0;padding:10px 12px;
+  border:1.5px solid #d8b841;background:var(--stv-input);
+  border-radius:8px;text-align:right;font-size:16px;color:var(--stv-black);outline:none;
 }
-
-input{
-max-width:100%;
-font-family:Arial,Helvetica,sans-serif;
-}
-
-/* -------------------------------------------------
-   Eingabefelder mit Einheit innerhalb derselben Box
--------------------------------------------------- */
-
-.input-unit{
-position:relative;
-width:100%;
-min-width:0;
-}
-
-.input-unit input[type=number]{
-display:block;
-width:100%;
-min-width:0;
-height:46px;
-padding:11px 13px;
-border:1.5px solid #d8b841;
-background:var(--stv-input);
-border-radius:8px;
-text-align:right;
-font-family:Arial,Helvetica,sans-serif;
-font-size:18px;
-font-weight:700;
-line-height:1.2;
-color:var(--stv-black);
-outline:none;
-}
-
-/* CHF links innerhalb der Box */
-.input-unit.has-prefix input[type=number]{
-padding-left:58px;
-}
-
-.prefix{
-position:absolute;
-left:13px;
-top:50%;
-transform:translateY(-50%);
-font-family:Arial,Helvetica,sans-serif;
-font-size:15px;
-font-weight:700;
-line-height:1;
-color:var(--stv-bordeaux-dark);
-pointer-events:none;
-z-index:2;
-}
-
-/* Prozent rechts innerhalb der Box */
-.input-unit.has-suffix input[type=number]{
-padding-right:42px;
-}
-
-.suffix{
-position:absolute;
-right:11px;
-top:50%;
-transform:translateY(-50%);
-font-family:Arial,Helvetica,sans-serif;
-font-size:16px;
-font-weight:700;
-line-height:1;
-color:var(--stv-bordeaux-dark);
-pointer-events:none;
-z-index:2;
-}
-
-.input-unit input[type=number]:focus{
-border-color:var(--stv-red);
-box-shadow:0 0 0 3px rgba(227,58,68,.14);
-}
-
-input[type=range]{
-width:100%;
-min-width:0;
-accent-color:var(--stv-red);
-}
-
-.range{
-min-width:0;
-display:grid;
-grid-template-columns:minmax(0,1fr) 102px;
-gap:14px;
-align-items:center;
-}
-
+input[type=number]:focus{border-color:var(--stv-red);box-shadow:0 0 0 3px rgba(227,58,68,.14)}
+input[type=range]{width:100%;min-width:0;accent-color:var(--stv-red)}
+.range{min-width:0;display:grid;grid-template-columns:minmax(0,1fr) 78px;gap:9px;align-items:center}
 .readonly{
-width:100%;
-min-width:0;
-height:46px;
-padding:11px 13px;
-background:#eee9eb;
-border:1px solid var(--stv-line);
-border-radius:8px;
-text-align:right;
-font-family:Arial,Helvetica,sans-serif;
-font-size:18px;
-font-weight:700;
-line-height:22px;
-color:var(--stv-bordeaux-dark);
+  width:100%;min-width:0;padding:10px 12px;background:#eee9eb;
+  border:1px solid var(--stv-line);border-radius:8px;text-align:right;
+  font-weight:700;color:var(--stv-bordeaux-dark);
 }
-
-.metrics{
-display:grid;
-grid-template-columns:repeat(4,minmax(0,1fr));
-gap:16px;
-margin:22px 0;
-}
-
-.metric{
-position:relative;
-border-top:4px solid var(--stv-bordeaux);
-padding:20px;
-}
-
-.metric:nth-child(2){
-border-top-color:var(--stv-red);
-}
-
-.metric:nth-child(3){
-border-top-color:#a21d45;
-}
-
-.metric:nth-child(4){
-border-top-color:#d44b59;
-}
-
-.metric .lab{
-font-size:14px;
-color:var(--stv-muted);
-margin-bottom:11px;
-font-weight:700;
-}
-
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:20px 0}
+.metric{position:relative;border-top:4px solid var(--stv-bordeaux)}
+.metric:nth-child(2){border-top-color:var(--stv-red)}
+.metric:nth-child(3){border-top-color:#a21d45}
+.metric:nth-child(4){border-top-color:#d44b59}
+.metric .lab{font-size:13px;color:var(--stv-muted);margin-bottom:10px;font-weight:600}
 .metric .val{
-font-size:27px;
-font-weight:800;
-line-height:1.15;
-color:var(--stv-bordeaux-dark);
-overflow-wrap:anywhere;
+  font-size:25px;font-weight:800;line-height:1.15;
+  color:var(--stv-bordeaux-dark);overflow-wrap:anywhere;
 }
-
-.metric .hint{
-font-size:12px;
-color:var(--stv-muted);
-margin-top:10px;
-}
-
-.metric .val.pos{
-color:var(--positive);
-}
-
-.metric .val.neg{
-color:var(--negative);
-}
-
+.metric .hint{font-size:12px;color:var(--stv-muted);margin-top:9px}
+.metric .val.pos{color:var(--positive)}
+.metric .val.neg{color:var(--negative)}
 .summary{
-background:var(--stv-rose);
-border-left:6px solid var(--stv-red);
-border-radius:9px;
-padding:17px 19px;
-margin-bottom:22px;
-font-size:15px;
-line-height:1.5;
+  background:var(--stv-rose);border-left:6px solid var(--stv-red);
+  border-radius:9px;padding:16px 18px;margin-bottom:20px;
+  font-size:15px;line-height:1.45;
 }
-
-table{
-width:100%;
-border-collapse:collapse;
-table-layout:auto;
-}
-
-th,
-td{
-padding:11px 9px;
-border-bottom:1px solid var(--stv-line);
-font-family:Arial,Helvetica,sans-serif;
-font-size:14px;
-vertical-align:top;
-}
-
-th{
-background:var(--stv-bordeaux);
-color:var(--stv-white);
-text-align:left;
-font-weight:700;
-}
-
-th:first-child{
-border-radius:6px 0 0 0;
-}
-
-th:last-child{
-border-radius:0 6px 0 0;
-}
-
-.num{
-text-align:right;
-white-space:nowrap;
-}
-
+table{width:100%;border-collapse:collapse}
+th,td{padding:10px 8px;border-bottom:1px solid var(--stv-line);font-size:14px;vertical-align:top}
+th{background:var(--stv-bordeaux);color:white;text-align:left;font-weight:700}
+th:first-child{border-radius:6px 0 0 0}
+th:last-child{border-radius:0 6px 0 0}
+.num{text-align:right;white-space:nowrap}
 button{
-background:var(--stv-bordeaux);
-color:var(--stv-white);
-border:0;
-border-radius:8px;
-padding:12px 16px;
-font-family:Arial,Helvetica,sans-serif;
-font-size:14px;
-font-weight:700;
-cursor:pointer;
-margin-top:14px;
+  background:var(--stv-bordeaux);color:white;border:0;border-radius:8px;
+  padding:11px 15px;font-weight:700;cursor:pointer;margin-top:12px;
 }
-
-button:hover{
-background:var(--stv-bordeaux-dark);
+button:hover{background:var(--stv-bordeaux-dark)}
+.small{font-size:12px;color:var(--stv-muted);margin-top:11px;line-height:1.45}
+.presetbar{
+  background:white;border:1px solid var(--stv-line);
+  border-radius:12px;padding:18px 20px;margin-bottom:18px;
 }
-
-.small{
-font-size:12px;
-color:var(--stv-muted);
-margin-top:13px;
-line-height:1.45;
+.presetbar h2{font-size:18px;color:var(--stv-bordeaux);margin:0 0 12px}
+.presetbuttons{display:flex;gap:10px;flex-wrap:wrap}
+.presetbuttons button{
+  margin:0;background:white;color:var(--stv-bordeaux);
+  border:2px solid var(--stv-bordeaux);padding:11px 18px;
 }
-
+.presetbuttons button.active{background:var(--stv-bordeaux);color:white}
+.presetbuttons button:hover{background:var(--stv-rose);color:var(--stv-bordeaux)}
+.presetbuttons button.active:hover{background:var(--stv-bordeaux-dark);color:white}
+.presetnote{margin:12px 0 0;color:var(--stv-muted);font-size:13px;line-height:1.5}
 @media(max-width:900px){
-
-.grid{
-grid-template-columns:1fr;
+  .grid{grid-template-columns:1fr}
+  .metrics{grid-template-columns:1fr 1fr}
 }
-
-.metrics{
-grid-template-columns:1fr 1fr;
-}
-
-}
-
 @media(max-width:600px){
-
-.wrap{
-padding:0 14px 24px;
-}
-
-.brandbar{
-margin:0 -14px 20px;
-padding:22px 14px;
-}
-
-.metrics{
-grid-template-columns:1fr;
-}
-
-.row{
-grid-template-columns:1fr;
-}
-
-.range{
-grid-template-columns:minmax(0,1fr) 102px;
-}
-
-h1{
-font-size:26px;
-}
-
+  .wrap{padding:0 14px 24px}
+  .brandbar{margin:0 -14px 20px;padding:22px 14px}
+  .metrics{grid-template-columns:1fr}
+  .row{grid-template-columns:1fr}
+  .range{grid-template-columns:minmax(0,1fr) 78px}
+  .presetbuttons button{width:100%}
+  h1{font-size:25px}
 }
 </style>
-
 </head>
-
 <body>
-
 <div class="wrap">
-
 <div class="brandbar">
-<div class="brandmark">STV · Schweizerischer Turnverband</div>
-<h1>Mitgliederbeitrags-Simulator 2027</h1>
-<div class="sub">
-Auswirkungen unterschiedlicher Beitragshöhen und Standard-/Light-Verteilungen
-</div>
+  <div class="brandmark">STV · Schweizerischer Turnverband</div>
+  <h1>Mitgliederbeitrags-Simulator 2027</h1>
+  <div class="sub">Auswirkungen unterschiedlicher Beitragshöhen und Standard-/Light-Verteilungen</div>
 </div>
 
+<section class="presetbar" aria-label="Antragsvariante wählen">
+  <h2>Antragsvariante auswählen</h2>
+  <div class="presetbuttons">
+    <button type="button" data-preset="stv" onclick="loadPreset('stv')">STV-Vorschlag</button>
+    <button type="button" data-preset="ztv" onclick="loadPreset('ztv')">Antrag ZTV</button>
+    <button type="button" data-preset="apptv" onclick="loadPreset('apptv')">Antrag AppTV</button>
+  </div>
+  <p class="presetnote" id="presetNote">STV-Vorschlag · Verteilung 35:65.</p>
+</section>
 
 <div class="grid">
+  <div class="card">
+    <h2>Verteilung Erwachsene</h2>
+    <div class="row">
+      <label for="share">Anteil Standard</label>
+      <div class="range">
+        <input id="shareSlider" type="range" min="0" max="100" step="1" value="35">
+        <input id="share" type="number" min="0" max="100" step="1" value="35">
+      </div>
+    </div>
+    <div class="row">
+      <label>Anteil Light</label>
+      <div id="lightShare" class="readonly">65 %</div>
+    </div>
+    <div class="small">Basis: 143'893 turnende Erwachsene.</div>
+  </div>
 
-<!-- VERTEILUNG ERWACHSENE -->
-<div class="card">
-
-<h2>Verteilung Erwachsene</h2>
-
-<div class="row">
-
-<label>Anteil Standard</label>
-
-<div class="range">
-
-<input
-id="shareSlider"
-type="range"
-min="0"
-max="100"
-step="1"
-value="35"
->
-
-<div class="input-unit has-suffix">
-
-<input
-id="share"
-type="number"
-min="0"
-max="100"
-step="1"
-value="35"
->
-
-<span class="suffix">%</span>
-
+  <div class="card">
+    <h2>Beitragshöhen</h2>
+    <div class="row"><label for="std">Standard</label><input id="std" type="number" min="0" max="150" value="62"></div>
+    <div class="row"><label for="light">Light</label><input id="light" type="number" min="0" max="150" value="32"></div>
+    <div class="row"><label for="youth">Jugend</label><input id="youth" type="number" min="0" max="150" value="20"></div>
+    <div class="row"><label for="mmbA">Inklusion Erwachsene</label><input id="mmbA" type="number" min="0" max="150" value="20"></div>
+    <div class="row"><label for="mmbY">Inklusion Jugend</label><input id="mmbY" type="number" min="0" max="150" value="10"></div>
+    <div class="small">Gelb hinterlegte Felder sind direkt veränderbar. Änderungen erzeugen ein eigenes Szenario.</div>
+  </div>
 </div>
 
-</div>
-
-</div>
-
-
-<div class="row">
-
-<label>Anteil Light</label>
-
-<div
-id="lightShare"
-class="readonly"
->
-65 %
-</div>
-
-</div>
-
-<div class="small">
-Basis: 143'893 turnende Erwachsene.
-</div>
-
-</div>
-
-
-<!-- BEITRAGSHÖHEN -->
-<div class="card">
-
-<h2>Beitragshöhen</h2>
-
-
-<div class="row">
-
-<label>Kategorie Erwachsene Standard</label>
-
-<div class="input-unit has-prefix">
-
-<span class="prefix">CHF</span>
-
-<input
-id="std"
-type="number"
-min="0"
-max="150"
-value="62"
->
-
-</div>
-
-</div>
-
-
-<div class="row">
-
-<label>Kategorie Erwachsene Light</label>
-
-<div class="input-unit has-prefix">
-
-<span class="prefix">CHF</span>
-
-<input
-id="light"
-type="number"
-min="0"
-max="150"
-value="32"
->
-
-</div>
-
-</div>
-
-
-<div class="row">
-
-<label>Kategorie Kinder &amp; Jugendliche</label>
-
-<div class="input-unit has-prefix">
-
-<span class="prefix">CHF</span>
-
-<input
-id="youth"
-type="number"
-min="0"
-max="150"
-value="20"
->
-
-</div>
-
-</div>
-
-
-<div class="row">
-
-<label>Kategorie Inklusion Erwachsene</label>
-
-<div class="input-unit has-prefix">
-
-<span class="prefix">CHF</span>
-
-<input
-id="mmbA"
-type="number"
-min="0"
-max="150"
-value="20"
->
-
-</div>
-
-</div>
-
-
-<div class="row">
-
-<label>Kategorie Inklusion Kinder &amp; Jugendliche</label>
-
-<div class="input-unit has-prefix">
-
-<span class="prefix">CHF</span>
-
-<input
-id="mmbY"
-type="number"
-min="0"
-max="150"
-value="10"
->
-
-</div>
-
-</div>
-
-
-<button onclick="resetSTV()">
-Auf STV-Vorschlag zurücksetzen
-</button>
-
-</div>
-
-</div>
-
-
-<!-- KENNZAHLEN -->
 <div class="metrics">
-
-<div class="metric">
-
-<div class="lab">
-Mitgliederbeiträge Szenario
+  <div class="metric">
+    <div class="lab">Mitgliederbeiträge Szenario</div>
+    <div class="val" id="rev"></div>
+    <div class="hint">STV-Vorschlag: CHF 9'432'612.50</div>
+  </div>
+  <div class="metric">
+    <div class="lab">Differenz zum STV-Vorschlag</div>
+    <div class="val" id="diff"></div>
+    <div class="hint">Mehr-/Minderertrag</div>
+  </div>
+  <div class="metric">
+    <div class="lab">Budgetergebnis 2027</div>
+    <div class="val" id="budget"></div>
+    <div class="hint">STV-Budget: CHF 678</div>
+  </div>
+  <div class="metric">
+    <div class="lab">Ø Veränderung pro aktivem Mitglied</div>
+    <div class="val" id="perMember"></div>
+    <div class="hint">gegenüber IST 2026</div>
+  </div>
 </div>
 
-<div
-class="val"
-id="rev"
-></div>
-
-<div class="hint">
-STV-Vorschlag: CHF 9'432'612.50
-</div>
-
-</div>
-
-
-<div class="metric">
-
-<div class="lab">
-Differenz zum STV-Vorschlag
-</div>
-
-<div
-class="val"
-id="diff"
-></div>
-
-<div class="hint">
-Mehr-/Minderertrag
-</div>
-
-</div>
-
-
-<div class="metric">
-
-<div class="lab">
-Budgetergebnis 2027
-</div>
-
-<div
-class="val"
-id="budget"
-></div>
-
-<div class="hint">
-STV-Budget: CHF 306'000
-</div>
-
-</div>
-
-
-<div class="metric">
-
-<div class="lab">
-Ø Veränderung pro aktivem Mitglied
-</div>
-
-<div
-class="val"
-id="perMember"
-></div>
-
-<div class="hint">
-gegenüber IST 2026
-</div>
-
-</div>
-
-</div>
-
-
-<div
-id="summary"
-class="summary"
-></div>
-
+<div id="summary" class="summary"></div>
 
 <div class="grid">
+  <div class="card">
+    <h2>Vergleich</h2>
+    <table>
+      <tr><th>Kennzahl</th><th class="num">IST 2026</th><th class="num">STV</th><th class="num">Szenario</th></tr>
+      <tr><td>Mitgliederbeiträge</td><td class="num" id="istRev"></td><td class="num" id="stvRev"></td><td class="num" id="scRev"></td></tr>
+      <tr><td>Veränderung zu IST 2026 CHF</td><td class="num">–</td><td class="num" id="stvDelta"></td><td class="num" id="scDelta"></td></tr>
+      <tr><td>Veränderung zu IST 2026 %</td><td class="num">–</td><td class="num" id="stvPct"></td><td class="num" id="scPct"></td></tr>
+      <tr><td>Budgetergebnis 2027</td><td class="num">–</td><td class="num" id="stvBudget"></td><td class="num" id="scBudget"></td></tr>
+    </table>
+  </div>
 
-
-<!-- VERGLEICH -->
-<div class="card">
-
-<h2>Vergleich</h2>
-
-<table>
-
-<tr>
-
-<th>
-Kennzahl
-</th>
-
-<th class="num">
-IST 2026
-</th>
-
-<th class="num">
-STV
-</th>
-
-<th class="num">
-Szenario
-</th>
-
-</tr>
-
-
-<tr>
-
-<td>
-Mitgliederbeiträge
-</td>
-
-<td
-class="num"
-id="istRev"
-></td>
-
-<td
-class="num"
-id="stvRev"
-></td>
-
-<td
-class="num"
-id="scRev"
-></td>
-
-</tr>
-
-
-<tr>
-
-<td>
-Veränderung zu IST 2026 CHF
-</td>
-
-<td class="num">
-–
-</td>
-
-<td
-class="num"
-id="stvDelta"
-></td>
-
-<td
-class="num"
-id="scDelta"
-></td>
-
-</tr>
-
-
-<tr>
-
-<td>
-Veränderung zu IST 2026 %
-</td>
-
-<td class="num">
-–
-</td>
-
-<td
-class="num"
-id="stvPct"
-></td>
-
-<td
-class="num"
-id="scPct"
-></td>
-
-</tr>
-
-
-<tr>
-
-<td>
-Budgetergebnis 2027
-</td>
-
-<td class="num">
-–
-</td>
-
-<td
-class="num"
-id="stvBudget"
-></td>
-
-<td
-class="num"
-id="scBudget"
-></td>
-
-</tr>
-
-</table>
-
+  <div class="card">
+    <h2>Detailberechnung Szenario</h2>
+    <table>
+      <thead>
+        <tr><th>Kategorie</th><th class="num">Anzahl</th><th class="num">Beitrag</th><th class="num">Ertrag</th></tr>
+      </thead>
+      <tbody id="details"></tbody>
+    </table>
+  </div>
 </div>
-
-
-<!-- DETAILBERECHNUNG -->
-<div class="card">
-
-<h2>Detailberechnung Szenario</h2>
-
-<table>
-
-<thead>
-
-<tr>
-
-<th>
-Kategorie
-</th>
-
-<th class="num">
-Anzahl
-</th>
-
-<th class="num">
-Beitrag
-</th>
-
-<th class="num">
-Ertrag
-</th>
-
-</tr>
-
-</thead>
-
-<tbody id="details"></tbody>
-
-</table>
-
 </div>
-
-</div>
-
-</div>
-
 
 <script>
-
 const B={
-adults:143893,
-youth:165513,
-mmbA:311,
-mmbY:68,
-ist:8713401,
-stv:9432612.5,
-budget:306000
+  adults:143893,
+  youth:165513,
+  mmbA:311,
+  mmbY:68,
+  ist:8713401,
+  stv:9432612.5,
+  budget:678
 };
 
-const active=
-B.adults+
-B.youth+
-B.mmbA+
-B.mmbY;
+const active=B.adults+B.youth+B.mmbA+B.mmbY;
+
+const presets={
+  stv:{share:35,std:62,light:32,youth:20,mmbA:20,mmbY:10},
+  ztv:{share:40,std:56,light:30,youth:18,mmbA:20,mmbY:10},
+  apptv:{share:35,std:62,light:32,youth:20,mmbA:10,mmbY:10}
+};
 
 const $=id=>document.getElementById(id);
 
-
 function chf(v,d=0){
-
-let s=v<0?"-":"";
-
-return s+"CHF "+
-Math.abs(v).toLocaleString(
-"de-CH",
-{
-minimumFractionDigits:d,
-maximumFractionDigits:d
+  let s=v<0?"-":"";
+  return s+"CHF "+Math.abs(v).toLocaleString("de-CH",{
+    minimumFractionDigits:d,maximumFractionDigits:d
+  });
 }
-);
-
-}
-
-
 function pc(v){
-
-return (v*100).toLocaleString(
-"de-CH",
-{
-minimumFractionDigits:1,
-maximumFractionDigits:1
+  return (v*100).toLocaleString("de-CH",{
+    minimumFractionDigits:1,maximumFractionDigits:1
+  })+" %";
 }
-)+" %";
-
-}
-
-
 function tone(el,v){
-
-el.className=
-"val "+
-(v>0?"pos":v<0?"neg":"");
-
+  el.className="val "+(v>0?"pos":v<0?"neg":"");
 }
 
+function loadPreset(name){
+  const values=presets[name];
+  for(const [id,value] of Object.entries(values)){
+    $(id).value=value;
+  }
+  calc();
+}
+
+function syncPreset(){
+  const match=Object.keys(presets).find(name=>
+    Object.entries(presets[name]).every(
+      ([id,value])=>Number($(id).value)===value
+    )
+  );
+  const selectedPreset=match||"custom";
+
+  document.querySelectorAll("[data-preset]").forEach(btn=>{
+    const isActive=btn.dataset.preset===selectedPreset;
+    btn.classList.toggle("active",isActive);
+    btn.setAttribute("aria-pressed",String(isActive));
+  });
+
+  const descriptions={
+    stv:"STV-Vorschlag · Verteilung 35:65.",
+    ztv:"ZTV-Antrag · Verteilung 40:60; Beiträge CHF 56 / 30 / 18.",
+    apptv:"AppTV-Szenario · STV-Beiträge und Verteilung 35:65; ausschliesslich Inklusion Erwachsene auf CHF 10 reduziert.",
+    custom:"Eigenes Szenario · Die angepassten Werte werden unmittelbar berechnet."
+  };
+  $("presetNote").textContent=descriptions[selectedPreset];
+}
 
 function calc(){
+  let sh=Number($("share").value);
+  if(!Number.isFinite(sh)) sh=0;
+  sh=Math.max(0,Math.min(100,sh));
+  $("shareSlider").value=sh;
 
-let sh=+$("share").value;
+  const lsh=100-sh;
+  $("lightShare").textContent=lsh.toFixed(0)+" %";
 
-if(sh<0){
-sh=0;
+  const fs=Number($("std").value);
+  const fl=Number($("light").value);
+  const fy=Number($("youth").value);
+  const fma=Number($("mmbA").value);
+  const fmy=Number($("mmbY").value);
+
+  const ns=B.adults*sh/100;
+  const nl=B.adults*lsh/100;
+
+  const rs=ns*fs;
+  const rl=nl*fl;
+  const ry=B.youth*fy;
+  const rma=B.mmbA*fma;
+  const rmy=B.mmbY*fmy;
+
+  const revenue=rs+rl+ry+rma+rmy;
+  const diff=revenue-B.stv;
+  const d26=revenue-B.ist;
+  const budget=B.budget+diff;
+  const ppm=d26/active;
+
+  $("rev").textContent=chf(revenue);
+  $("diff").textContent=chf(diff);
+  tone($("diff"),diff);
+
+  $("budget").textContent=chf(budget);
+  tone($("budget"),budget);
+
+  $("perMember").textContent=chf(ppm,2);
+  tone($("perMember"),ppm);
+
+  $("istRev").textContent=chf(B.ist);
+  $("stvRev").textContent=chf(B.stv);
+  $("scRev").textContent=chf(revenue);
+
+  $("stvDelta").textContent=chf(B.stv-B.ist);
+  $("scDelta").textContent=chf(d26);
+
+  $("stvPct").textContent=pc((B.stv-B.ist)/B.ist);
+  $("scPct").textContent=pc(d26/B.ist);
+
+  $("stvBudget").textContent=chf(B.budget);
+  $("scBudget").textContent=chf(budget);
+
+  $("details").innerHTML=`
+    <tr>
+      <td>Erwachsene Standard</td>
+      <td class="num">${ns.toLocaleString("de-CH",{maximumFractionDigits:0})}</td>
+      <td class="num">${chf(fs,2)}</td>
+      <td class="num">${chf(rs)}</td>
+    </tr>
+    <tr>
+      <td>Erwachsene Light</td>
+      <td class="num">${nl.toLocaleString("de-CH",{maximumFractionDigits:0})}</td>
+      <td class="num">${chf(fl,2)}</td>
+      <td class="num">${chf(rl)}</td>
+    </tr>
+    <tr>
+      <td>Jugendliche</td>
+      <td class="num">${B.youth.toLocaleString("de-CH")}</td>
+      <td class="num">${chf(fy,2)}</td>
+      <td class="num">${chf(ry)}</td>
+    </tr>
+    <tr>
+      <td>Inklusion Erwachsene</td>
+      <td class="num">${B.mmbA}</td>
+      <td class="num">${chf(fma,2)}</td>
+      <td class="num">${chf(rma)}</td>
+    </tr>
+    <tr>
+      <td>Inklusion Jugend</td>
+      <td class="num">${B.mmbY}</td>
+      <td class="num">${chf(fmy,2)}</td>
+      <td class="num">${chf(rmy)}</td>
+    </tr>`;
+
+  $("summary").textContent=Math.abs(diff)<0.01
+    ?`Das Szenario entspricht dem STV-Vorschlag. Budgetergebnis 2027: ${chf(budget)}.`
+    :diff<0
+      ?`Das Szenario reduziert die Mitgliederbeiträge gegenüber dem STV-Vorschlag um ${chf(Math.abs(diff))}. Das Budgetergebnis beträgt damit ${budget<0?"einen Aufwandüberschuss von "+chf(Math.abs(budget)):"einen Ertragsüberschuss von "+chf(budget)}.`
+      :`Das Szenario erhöht die Mitgliederbeiträge gegenüber dem STV-Vorschlag um ${chf(diff)}. Das Budgetergebnis beträgt damit ${budget<0?"einen Aufwandüberschuss von "+chf(Math.abs(budget)):"einen Ertragsüberschuss von "+chf(budget)}.`;
+
+  syncPreset();
 }
 
-if(sh>100){
-sh=100;
-}
-
-$("share").value=sh;
-$("shareSlider").value=sh;
-
-
-let lsh=100-sh;
-
-$("lightShare").textContent=
-lsh.toFixed(0)+" %";
-
-
-let fs=+$("std").value;
-let fl=+$("light").value;
-let fy=+$("youth").value;
-let fma=+$("mmbA").value;
-let fmy=+$("mmbY").value;
-
-
-let ns=
-B.adults*
-sh/
-100;
-
-let nl=
-B.adults*
-lsh/
-100;
-
-
-let rs=
-ns*
-fs;
-
-let rl=
-nl*
-fl;
-
-let ry=
-B.youth*
-fy;
-
-let rma=
-B.mmbA*
-fma;
-
-let rmy=
-B.mmbY*
-fmy;
-
-
-let revenue=
-rs+
-rl+
-ry+
-rma+
-rmy;
-
-
-let diff=
-revenue-
-B.stv;
-
-let d26=
-revenue-
-B.ist;
-
-let budget=
-B.budget+
-diff;
-
-let ppm=
-d26/
-active;
-
-
-$("rev").textContent=
-chf(revenue);
-
-
-$("diff").textContent=
-chf(diff);
-
-tone(
-$("diff"),
-diff
-);
-
-
-$("budget").textContent=
-chf(budget);
-
-tone(
-$("budget"),
-budget
-);
-
-
-$("perMember").textContent=
-chf(
-ppm,
-2
-);
-
-tone(
-$("perMember"),
-ppm
-);
-
-
-$("istRev").textContent=
-chf(B.ist);
-
-$("stvRev").textContent=
-chf(B.stv);
-
-$("scRev").textContent=
-chf(revenue);
-
-
-$("stvDelta").textContent=
-chf(
-B.stv-
-B.ist
-);
-
-$("scDelta").textContent=
-chf(d26);
-
-
-$("stvPct").textContent=
-pc(
-(B.stv-B.ist)/
-B.ist
-);
-
-$("scPct").textContent=
-pc(
-d26/
-B.ist
-);
-
-
-$("stvBudget").textContent=
-chf(
-B.budget
-);
-
-$("scBudget").textContent=
-chf(
-budget
-);
-
-
-$("details").innerHTML=
-
-`<tr>
-<td>Kategorie Erwachsene Standard</td>
-<td class="num">${ns.toLocaleString("de-CH",{maximumFractionDigits:0})}</td>
-<td class="num">${chf(fs,2)}</td>
-<td class="num">${chf(rs)}</td>
-</tr>
-
-<tr>
-<td>Kategorie Erwachsene Light</td>
-<td class="num">${nl.toLocaleString("de-CH",{maximumFractionDigits:0})}</td>
-<td class="num">${chf(fl,2)}</td>
-<td class="num">${chf(rl)}</td>
-</tr>
-
-<tr>
-<td>Kategorie Kinder &amp; Jugendliche</td>
-<td class="num">${B.youth.toLocaleString("de-CH")}</td>
-<td class="num">${chf(fy,2)}</td>
-<td class="num">${chf(ry)}</td>
-</tr>
-
-<tr>
-<td>Kategorie Inklusion Erwachsene</td>
-<td class="num">${B.mmbA}</td>
-<td class="num">${chf(fma,2)}</td>
-<td class="num">${chf(rma)}</td>
-</tr>
-
-<tr>
-<td>Kategorie Inklusion Kinder &amp; Jugendliche</td>
-<td class="num">${B.mmbY}</td>
-<td class="num">${chf(fmy,2)}</td>
-<td class="num">${chf(rmy)}</td>
-</tr>`;
-
-
-$("summary").textContent=
-
-Math.abs(diff)<.01
-
-?`Das Szenario entspricht dem STV-Vorschlag. Budgetergebnis 2027: ${chf(budget)}.`
-
-:diff<0
-
-?`Das Szenario reduziert die Mitgliederbeiträge gegenüber dem STV-Vorschlag um ${chf(Math.abs(diff))}. Das Budgetergebnis sinkt dadurch auf ${chf(budget)}.`
-
-:`Das Szenario erhöht die Mitgliederbeiträge gegenüber dem STV-Vorschlag um ${chf(diff)}. Das Budgetergebnis steigt dadurch auf ${chf(budget)}.`;
-
-}
-
-
-function resetSTV(){
-
-$("share").value=35;
-$("shareSlider").value=35;
-
-$("std").value=62;
-$("light").value=32;
-$("youth").value=20;
-$("mmbA").value=20;
-$("mmbY").value=10;
-
-calc();
-
-}
-
-
-$("shareSlider").addEventListener(
-"input",
-e=>{
-
-$("share").value=
-e.target.value;
-
-calc();
-
-}
-);
-
-
-[
-"share",
-"std",
-"light",
-"youth",
-"mmbA",
-"mmbY"
-].forEach(
-id=>
-$(id).addEventListener(
-"input",
-calc
-)
-);
-
-
-calc();
-
+$("shareSlider").addEventListener("input",e=>{
+  $("share").value=e.target.value;
+  calc();
+});
+["share","std","light","youth","mmbA","mmbY"].forEach(id=>{
+  $(id).addEventListener("input",calc);
+});
+loadPreset("stv");
 </script>
-
 </body>
 </html>
